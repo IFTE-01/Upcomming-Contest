@@ -8,8 +8,11 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "^7.0.0",
+    "@tailwindcss/vite": "^4.2.2",
     "tailwindcss": "^4.2.2",
-    "@tailwindcss/vite": "^4.2.2"
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
