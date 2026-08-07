@@ -257,7 +257,7 @@ function renderHeroCard(filteredList) {
         <div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('/photo/image_iiuc.jpg');"></div>
         
         <!-- Dark Overlay -->
-        <div class="absolute inset-0 bg-[#0a101d]/15 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[#0a101d]/2 pointer-events-none"></div>
 
         <!-- Left Accent Bar -->
         <div class="absolute left-0 top-0 bottom-0 w-1 ${barColor} z-10"></div>
@@ -455,7 +455,7 @@ function showcard(filteredList) {
         const countdown = getCountdown(contest_info[i][1]);
 
         const div = document.createElement('div'); 
-        div.className = "group relative overflow-hidden bg-[#0a101d]/15 hover:bg-[#0f172a] border border-[#16233b] hover:border-cyan-400/50 p-5 rounded flex flex-col justify-between transition shadow-md backdrop-blur-sm";
+        div.className = "group relative overflow-hidden bg-[#0a101d]/90 hover:bg-[#0f172a] border border-[#16233b] hover:border-cyan-400/50 p-5 rounded flex flex-col justify-between transition shadow-md backdrop-blur-sm";
 
         div.innerHTML = `
             <div class="absolute left-0 top-0 bottom-0 w-1 ${barColor}"></div>
