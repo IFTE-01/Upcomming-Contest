@@ -8,7 +8,6 @@ let copiedIndex = null;
 const username = import.meta.env.VITE_CLIST_USERNAME;
 const api = import.meta.env.VITE_CLIST_API_KEY;
 
-// Convert CLIST string into true UTC Date object
 function parseUTC(dateStr) {
     if (!dateStr) return new Date();
     let cleanStr = dateStr.trim();
@@ -21,7 +20,6 @@ function parseUTC(dateStr) {
     return new Date(cleanStr);
 }
 
-// True Upcoming Check
 function isUpcoming(x) { 
     const contestTime = parseUTC(x).getTime();
     const nowTime = Date.now();
@@ -38,7 +36,6 @@ function durationHM(x) {
     else return h + ":00";
 }
 
-// Format UTC date into BD Time (GMT+6)
 function formatDateTimeBD(dt) {
     const utcDate = parseUTC(dt);
     const bdDate = new Date(utcDate.getTime() + 6 * 60 * 60 * 1000); 
@@ -72,7 +69,6 @@ function sorting() {
     }
 }
 
-// Exact Countdown Calculation
 function getCountdown(startStr) {
     const contestTime = parseUTC(startStr).getTime();
     const nowTime = Date.now();
@@ -93,8 +89,43 @@ function getCountdown(startStr) {
     if (rHours > 0) return { text: `${rHours}h ${rMins}m ${rSecs}s`, isLive: false };
     return { text: `${rMins}m ${rSecs}s`, isLive: false };
 }
- 
-// FETCH AND FILTER CONTESTS
+
+// Fallback sample contests
+const fallbackSampleContests = [
+  {
+    id: "cf193",
+    event: "Educational Codeforces Round 193 (Rated for Div. 2)",
+    start: new Date(Date.now() + 5 * 3600 * 1000 + 8 * 60 * 1000).toISOString(),
+    duration: 7200,
+    href: "https://codeforces.com/contests",
+    resource: { name: "codeforces.com" }
+  },
+  {
+    id: "ac470",
+    event: "JPRS Programming Contest 2026#2 (AtCoder Beginner Contest 470)",
+    start: new Date(Date.now() + 26 * 3600 * 1000 + 33 * 60 * 1000).toISOString(),
+    duration: 6000,
+    href: "https://atcoder.jp/contests",
+    resource: { name: "atcoder.jp" }
+  },
+  {
+    id: "lc_bi",
+    event: "LeetCode Biweekly Contest 152",
+    start: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
+    duration: 5400,
+    href: "https://leetcode.com/contest",
+    resource: { name: "leetcode.com" }
+  },
+  {
+    id: "cc_start",
+    event: "CodeChef Starters 175 (Rated)",
+    start: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
+    duration: 7200,
+    href: "https://www.codechef.com/contests",
+    resource: { name: "codechef.com" }
+  }
+];
+
 async function getContests() {
     const errorBox = document.getElementById('error_box');
     if (errorBox) errorBox.classList.add('hidden');
@@ -189,7 +220,7 @@ function renderAll() {
     showcard(filteredList);
 }
 
-// RENDER TOP-LEFT HERO CARD (Includes image_iiuc.jpg as card background)
+// RENDER TOP-LEFT HERO CARD (Path updated to /photo/image_iiuc.jpg)
 function renderHeroCard(filteredList) {
     const heroEl = document.getElementById('hero_card');
     const heroContest = filteredList[0];
@@ -203,30 +234,30 @@ function renderHeroCard(filteredList) {
     const platform = heroContest.platform;
     const countdown = getCountdown(cData[1]);
 
-    let logo = "./photo/image1.png";
+    let logo = "/photo/image1.png";
     let badgeClass = "bg-sky-500/20 text-sky-400 border-sky-500/40";
     let barColor = "bg-sky-400";
 
     if (platform === "Atcoder") {
-        logo = "./photo/image2.png";
+        logo = "/photo/image2.png";
         badgeClass = "bg-red-500/20 text-red-400 border-red-500/40";
         barColor = "bg-red-500";
     } else if (platform === "Leetcode") {
-        logo = "./photo/image3.png";
+        logo = "/photo/image3.png";
         badgeClass = "bg-amber-500/20 text-amber-400 border-amber-500/40";
         barColor = "bg-amber-400";
     } else if (platform === "Codechef") {
-        logo = "./photo/image4.jpg";
+        logo = "/photo/image4.jpg";
         badgeClass = "bg-slate-500/20 text-slate-300 border-slate-500/40";
         barColor = "bg-slate-400";
     }
 
     heroEl.innerHTML = `
-        <!-- image_iiuc.jpg CARD BACKGROUND -->
-        <div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('./photo/image_iiuc.jpg');"></div>
+        <!-- image_iiuc.jpg CARD BACKGROUND (Served from public/photo/) -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 pointer-events-none" style="background-image: url('/photo/image_iiuc.jpg');"></div>
         
-        <!-- Dark Overlay on card for perfect readability -->
-        <div class="absolute inset-0 bg-[#0a101d]/1 pointer-events-none"></div>
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-[#0a101d]/80 pointer-events-none"></div>
 
         <!-- Left Accent Bar -->
         <div class="absolute left-0 top-0 bottom-0 w-1 ${barColor} z-10"></div>
@@ -386,7 +417,7 @@ function showcard(filteredList) {
 
     if (filteredList.length === 0) {
         details.innerHTML = `
-            <div class="col-span-full text-center py-16 bg-[#0a101d]/15 border border-[#16233b] rounded">
+            <div class="col-span-full text-center py-16 bg-[#0a101d] border border-[#16233b] rounded">
                 <h3 class="font-bold text-sm text-white uppercase tracking-tight">NO CONTESTS MATCHED</h3>
             </div>`;
         return;
@@ -394,28 +425,28 @@ function showcard(filteredList) {
 
     filteredList.forEach(item => {
         const i = item.originalIndex;
-        let logo = "./photo/image1.png";
+        let logo = "/photo/image1.png";
         let contestName = "Other";
         let badgeClass = "bg-sky-500/20 text-sky-400 border-sky-500/40";
         let barColor = "bg-sky-400";
 
         if (contest_info[i][3].includes("codeforces")) {
-            logo = "./photo/image1.png";
+            logo = "/photo/image1.png";
             contestName = "Codeforces";
             badgeClass = "bg-sky-500/20 text-sky-400 border-sky-500/40";
             barColor = "bg-sky-400";
         } else if (contest_info[i][3].includes("atcoder")) {
-            logo = "./photo/image2.png";
+            logo = "/photo/image2.png";
             contestName = "Atcoder";
             badgeClass = "bg-red-500/20 text-red-400 border-red-500/40";
             barColor = "bg-red-500";
         } else if (contest_info[i][3].includes("leetcode")) {
-            logo = "./photo/image3.png";
+            logo = "/photo/image3.png";
             contestName = "Leetcode";
             badgeClass = "bg-amber-500/20 text-amber-400 border-amber-500/40";
             barColor = "bg-amber-400";
         } else if (contest_info[i][3].includes("codechef")) {
-            logo = "./photo/image4.jpg";
+            logo = "/photo/image4.jpg";
             contestName = "Codechef";
             badgeClass = "bg-slate-500/20 text-slate-300 border-slate-500/40";
             barColor = "bg-slate-400";
@@ -424,7 +455,7 @@ function showcard(filteredList) {
         const countdown = getCountdown(contest_info[i][1]);
 
         const div = document.createElement('div'); 
-        div.className = "group relative overflow-hidden bg-[#0a101d]/10 hover:bg-[#0f172a] border border-[#16233b] hover:border-cyan-400/50 p-5 rounded flex flex-col justify-between transition shadow-md backdrop-blur-sm";
+        div.className = "group relative overflow-hidden bg-[#0a101d]/90 hover:bg-[#0f172a] border border-[#16233b] hover:border-cyan-400/50 p-5 rounded flex flex-col justify-between transition shadow-md backdrop-blur-sm";
 
         div.innerHTML = `
             <div class="absolute left-0 top-0 bottom-0 w-1 ${barColor}"></div>

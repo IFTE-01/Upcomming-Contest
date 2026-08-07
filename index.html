@@ -10,22 +10,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS (CDN Backup + Vite CSS) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body class="bg-[#060a12] text-[#e2e8f0] font-mono selection:bg-cyan-500/30 selection:text-white min-h-screen relative antialiased overflow-x-hidden">
     
-    <!-- 1. FULL PAGE BACKGROUND IMAGE (Increased Opacity & Brightness) -->
-    <div class="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-20 brightness-110 pointer-events-none z-0" style="background-image: url('./photo/image_iiuc.jpg');"></div>
+    <!-- 1. FULL PAGE BACKGROUND IMAGE (Served from public/photo/) -->
+    <div class="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-50 brightness-110 pointer-events-none z-0" style="background-image: url('/photo/image_iiuc.jpg');"></div>
 
-    <!-- 2. LIGHTER OVERLAY (Slightly reduced overlay darkness so picture is brighter) -->
+    <!-- 2. FULL PAGE DARK OVERLAY -->
     <div class="fixed inset-0 bg-gradient-to-b from-[#060a12]/80 via-[#060a12]/65 to-[#060a12]/80 pointer-events-none z-0"></div>
 
     <!-- 3. BLUEPRINT GRID PATTERN -->
     <div class="fixed inset-0 bg-[linear-gradient(to_right,#131c2e_1px,transparent_1px),linear-gradient(to_bottom,#131c2e_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-20 pointer-events-none z-0"></div>
 
-    <!-- MAIN APP CONTENT (Layered above background) -->
+    <!-- MAIN APP CONTENT -->
     <div class="relative z-10">
 
       <!-- Header / Navbar -->
@@ -57,7 +57,7 @@
       <!-- Main Content Area -->
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
-        <!-- Connection Error Alert Box -->
+        <!-- Error Box -->
         <div id="error_box" class="hidden mb-8 p-4 bg-red-950/40 border border-red-900/50 rounded flex items-center justify-between">
           <span id="error_message" class="text-xs text-red-400">Connection Error</span>
           <button id="retry_btn" class="text-[10px] font-bold bg-red-900 hover:bg-red-800 text-white px-3 py-1.5 rounded uppercase tracking-wider transition cursor-pointer">
@@ -65,7 +65,7 @@
           </button>
         </div>
 
-        <!-- Hero Card & Platform Insights Grid -->
+        <!-- Hero Card & Insights Section -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           
           <!-- Hero Card (Top-Left Card) -->
@@ -79,7 +79,7 @@
           </div>
         </div>
 
-        <!-- Controls Bar (Search, Sort, Filters) -->
+        <!-- Controls Bar -->
         <div class="bg-[#0a101d]/90 border border-[#16233b] rounded p-5 mb-8 shadow-xl space-y-4 backdrop-blur-sm">
           <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
             
