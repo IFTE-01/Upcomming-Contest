@@ -1,27 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="./output.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> 
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-     <script src="https://kit.fontawesome.com/53a1a740ca.js" crossorigin="anonymous"></script>
-    <title>Upcomming contest</title>
-</head>
-<body class="py-8 bg-lime-50">
-    <section>
-        <div class="text-center text-2xl">
-            <p class="py-2"><b>Upcomming Contest</b></p> 
-        </div>
-    </section>
-    <section>
-        <div id = "contest_card" class="text-center lg:grid lg:grid-cols-2  xl:grid-cols-3 gap-4">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IIUC CP REMINDER</title>
+    
+    <!-- Google Tech Font: JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN Backup + Vite CSS) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="bg-[#060a12] text-[#e2e8f0] font-mono selection:bg-cyan-500/30 selection:text-white min-h-screen relative antialiased overflow-x-hidden">
+    
+    <!-- 1. FULL PAGE BACKGROUND IMAGE (Increased Opacity & Brightness) -->
+    <div class="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-20 brightness-110 pointer-events-none z-0" style="background-image: url('./photo/image_iiuc.jpg');"></div>
 
+    <!-- 2. LIGHTER OVERLAY (Slightly reduced overlay darkness so picture is brighter) -->
+    <div class="fixed inset-0 bg-gradient-to-b from-[#060a12]/80 via-[#060a12]/65 to-[#060a12]/80 pointer-events-none z-0"></div>
+
+    <!-- 3. BLUEPRINT GRID PATTERN -->
+    <div class="fixed inset-0 bg-[linear-gradient(to_right,#131c2e_1px,transparent_1px),linear-gradient(to_bottom,#131c2e_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-20 pointer-events-none z-0"></div>
+
+    <!-- MAIN APP CONTENT (Layered above background) -->
+    <div class="relative z-10">
+
+      <!-- Header / Navbar -->
+      <header class="border-b border-[#131c2e] bg-[#080e1a]/90 backdrop-blur-md sticky top-0 z-50 py-4 px-6 sm:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          
+          <!-- Logo & Title -->
+          <div class="flex flex-col items-start">
+            <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-[0.25em] mb-0.5">
+              A3 TECH PRESENTS
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-mono">
+              IIUC CP REMINDER
+            </h1>
+          </div>
+
+          <!-- Live Local Clock -->
+          <div class="hidden sm:flex flex-col items-end text-right">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 flex items-center gap-1.5 leading-none">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> LIVE LOCAL TIME
+            </span>
+            <span id="live_clock" class="text-lg font-bold text-white mt-1 tabular-nums">
+              --:--:-- AM
+            </span>
+          </div>
         </div>
-    </section>
-    <script src="app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
-</body>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Connection Error Alert Box -->
+        <div id="error_box" class="hidden mb-8 p-4 bg-red-950/40 border border-red-900/50 rounded flex items-center justify-between">
+          <span id="error_message" class="text-xs text-red-400">Connection Error</span>
+          <button id="retry_btn" class="text-[10px] font-bold bg-red-900 hover:bg-red-800 text-white px-3 py-1.5 rounded uppercase tracking-wider transition cursor-pointer">
+            Retry
+          </button>
+        </div>
+
+        <!-- Hero Card & Platform Insights Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          
+          <!-- Hero Card (Top-Left Card) -->
+          <div id="hero_card" class="lg:col-span-2 relative overflow-hidden bg-[#0a101d]/90 border border-[#16233b] rounded p-6 shadow-xl backdrop-blur-sm">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <!-- Platform Insights -->
+          <div id="insights_card" class="bg-[#0a101d]/90 border border-[#16233b] rounded p-6 flex flex-col justify-between shadow-xl backdrop-blur-sm">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Controls Bar (Search, Sort, Filters) -->
+        <div class="bg-[#0a101d]/90 border border-[#16233b] rounded p-5 mb-8 shadow-xl space-y-4 backdrop-blur-sm">
+          <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+            
+            <!-- Search Bar -->
+            <div class="relative w-full md:max-w-md">
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input
+                id="search_input"
+                type="text"
+                placeholder="Search contests..."
+                class="w-full bg-[#0f182a] border border-[#1b2b48] hover:border-[#2b416a] focus:border-cyan-400 text-white placeholder-slate-500 rounded px-10 py-2 text-xs transition outline-none"
+              />
+              <button id="clear_search" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 font-bold">
+                ✕
+              </button>
+            </div>
+
+            <!-- Sort Bar -->
+            <div class="flex items-center gap-3 w-full md:w-auto">
+              <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                SORT:
+              </span>
+              <div class="inline-flex p-1 bg-[#0f182a] border border-[#1b2b48] rounded text-xs w-full sm:w-auto">
+                <button id="sort_time" class="flex-1 sm:flex-none px-4 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-400 text-[#060a12] cursor-pointer">
+                  SOONEST
+                </button>
+                <button id="sort_duration" class="flex-1 sm:flex-none px-4 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-slate-400 hover:text-white cursor-pointer">
+                  DURATION
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="platform_chips" class="flex items-center gap-2 overflow-x-auto pt-4 border-t border-[#131c2e]">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Contest Cards Grid -->
+        <div id="contest_card" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-[#131c2e] bg-[#0a101d]/90 py-6 mt-16 text-[10px] uppercase font-bold tracking-widest text-slate-500 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p>© 2026 IIUC CP REMINDER | A3 TECH</p>
+          <p>DEVELOPER: MD. IFTEKHAR ALAM</p>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- JS Module -->
+    <script type="module" src="/app.js"></script>
+  </body>
 </html>
