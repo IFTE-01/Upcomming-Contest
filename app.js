@@ -1,3 +1,8 @@
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
+
 let contest_info = [];
 let index = 0;
 let searchQuery = "";
