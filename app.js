@@ -146,10 +146,9 @@ async function getContests() {
     } catch (err) {
         try {
             if (!username || !api) throw new Error("Missing Clist credentials");
-            const nowIso = new Date().toISOString();
-            const url = `https://clist.by/api/v4/contest/?limit=500&username=${username}&api_key=${api}&start__gte=${encodeURIComponent(nowIso)}&order_by=start`;
+            const url = `https://clist.by/api/v4/contest/?limit=200&upcoming=true&username=${username}&api_key=${api}&order_by=start`;
             const res = await fetch(url);
-            if (!res.ok) throw new Error("Direct fetch failed");
+            if (!res.ok) throw new Error(`Direct fetch failed (${res.status})`);
             const data = await res.json();
             contests = data.objects || [];
             if (contests.length === 0) throw new Error("No direct contests");
