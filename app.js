@@ -145,8 +145,11 @@ async function getContests() {
         if (contests.length === 0) throw new Error("No contests");
     } catch (err) {
         try {
-            const url = `https://clist.by/api/v4/contest/?limit=800&username=${username}&api_key=${api}&order_by=-start`;
+            if (!username || !api) throw new Error("Missing Clist credentials");
+            const nowIso = new Date().toISOString();
+            const url = `https://clist.by/api/v4/contest/?limit=500&username=${username}&api_key=${api}&start__gte=${encodeURIComponent(nowIso)}&order_by=start`;
             const res = await fetch(url);
+            if (!res.ok) throw new Error("Direct fetch failed");
             const data = await res.json();
             contests = data.objects || [];
             if (contests.length === 0) throw new Error("No direct contests");
@@ -160,23 +163,28 @@ async function getContests() {
     contest_info = [];
 
     contests.forEach(contest => { 
-        let box = (contest.event || "").toLowerCase();  
+        if (!contest || !contest.start) return;
+
+        const box = (contest.event || "").toLowerCase();  
+        const href = contest.href || "";
+        const hrefLower = href.toLowerCase();
+
         if (isUpcoming(contest.start) && 
-            (contest.href.includes("codeforces") ||
+            (hrefLower.includes("codeforces") ||
              box.includes("atcoder beginner") ||
-             (contest.href.includes("codechef") && box.includes("starter")) ||
-             contest.href.includes("leetcode"))){
+             (hrefLower.includes("codechef") && box.includes("starter")) ||
+             hrefLower.includes("leetcode"))) {
                 
-                contest_info[index] = [
-                    contest.id,
-                    contest.start,
-                    contest.event,
-                    contest.href,
-                    contest.resource?.name || "",
-                    contest.duration
-                ];
-                index++;
-            }
+            contest_info[index] = [
+                contest.id,
+                contest.start,
+                contest.event || "Untitled Contest",
+                href,
+                contest.resource?.name || contest.resource || "",
+                contest.duration
+            ];
+            index++;
+        }
     });
 
     console.log("Matched contests index :", index); 
@@ -188,7 +196,7 @@ function renderAll() {
     let filteredList = [];
 
     for (let i = 0; i < index; i++) {
-        let href = contest_info[i][3];
+        let href = (contest_info[i][3] || "").toLowerCase();
         let eventName = contest_info[i][2];
         let platformName = "Other";
 
@@ -228,6 +236,7 @@ function renderAll() {
 // RENDER TOP-LEFT HERO CARD (Path updated to /photo/image_iiuc.jpg)
 function renderHeroCard(filteredList) {
     const heroEl = document.getElementById('hero_card');
+    if (!heroEl) return;
     const heroContest = filteredList[0];
 
     if (!heroContest) {
@@ -322,10 +331,11 @@ function renderHeroCard(filteredList) {
 
 function renderInsights() {
     const cardEl = document.getElementById('insights_card');
+    if (!cardEl) return;
     
     let cf = 0, lc = 0, ac = 0, cc = 0;
     for (let i = 0; i < index; i++) {
-        let href = contest_info[i][3];
+        let href = (contest_info[i][3] || "").toLowerCase();
         if (href.includes("codeforces")) cf++;
         else if (href.includes("leetcode")) lc++;
         else if (href.includes("atcoder")) ac++;
@@ -378,10 +388,11 @@ function renderInsights() {
 
 function renderPlatformChips() {
     const chipsEl = document.getElementById('platform_chips');
+    if (!chipsEl) return;
     
     let cf = 0, lc = 0, ac = 0, cc = 0;
     for (let i = 0; i < index; i++) {
-        let href = contest_info[i][3];
+        let href = (contest_info[i][3] || "").toLowerCase();
         if (href.includes("codeforces")) cf++;
         else if (href.includes("leetcode")) lc++;
         else if (href.includes("atcoder")) ac++;
@@ -430,27 +441,28 @@ function showcard(filteredList) {
 
     filteredList.forEach(item => {
         const i = item.originalIndex;
+        const href = (contest_info[i][3] || "").toLowerCase();
         let logo = "/photo/image1.png";
         let contestName = "Other";
         let badgeClass = "bg-sky-500/20 text-sky-400 border-sky-500/40";
         let barColor = "bg-sky-400";
 
-        if (contest_info[i][3].includes("codeforces")) {
+        if (href.includes("codeforces")) {
             logo = "/photo/image1.png";
             contestName = "Codeforces";
             badgeClass = "bg-sky-500/20 text-sky-400 border-sky-500/40";
             barColor = "bg-sky-400";
-        } else if (contest_info[i][3].includes("atcoder")) {
+        } else if (href.includes("atcoder")) {
             logo = "/photo/image2.png";
             contestName = "Atcoder";
             badgeClass = "bg-red-500/20 text-red-400 border-red-500/40";
             barColor = "bg-red-500";
-        } else if (contest_info[i][3].includes("leetcode")) {
+        } else if (href.includes("leetcode")) {
             logo = "/photo/image3.png";
             contestName = "Leetcode";
             badgeClass = "bg-amber-500/20 text-amber-400 border-amber-500/40";
             barColor = "bg-amber-400";
-        } else if (contest_info[i][3].includes("codechef")) {
+        } else if (href.includes("codechef")) {
             logo = "/photo/image4.jpg";
             contestName = "Codechef";
             badgeClass = "bg-slate-500/20 text-slate-300 border-slate-500/40";
@@ -518,8 +530,9 @@ function showcard(filteredList) {
 
 window.copy_func = function(btn, i) {
     if (i !== undefined && contest_info[i]) {
+        const href = (contest_info[i][3] || "").toLowerCase();
         const textToCopy = `🏆 Contest: ${contest_info[i][2]}
-Platform: ${contest_info[i][3].includes("codeforces") ? "Codeforces" : contest_info[i][3].includes("atcoder") ? "AtCoder" : contest_info[i][3].includes("leetcode") ? "LeetCode" : "CodeChef"}
+Platform: ${href.includes("codeforces") ? "Codeforces" : href.includes("atcoder") ? "AtCoder" : href.includes("leetcode") ? "LeetCode" : "CodeChef"}
 Starting Time: ${formatDateTimeBD(contest_info[i][1])}
 Duration: ${durationHM(contest_info[i][5])} hrs
 Link: ${contest_info[i][3]}`;
@@ -581,7 +594,7 @@ function setupListeners() {
     }
 
     const retryBtn = document.getElementById('retry_btn');
-    if (retryBtn) retryBtn.addEventListener('click', main);
+    if (retryBtn) retryBtn.addEventListener('click', getContests);
 }
 
 function startClocks() {
